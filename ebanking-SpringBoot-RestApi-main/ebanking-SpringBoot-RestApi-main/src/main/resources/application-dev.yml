@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:${DB_URL:mysql://localhost:3306/ebanking?createDatabaseIfNotExist=true}
+    username: ${DB_UN:root}
+    password: ${DB_PWD:rootroot}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${EMAIL}
+    password: ${APP_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls: 
+            enable: true
+server:
+  port: ${PORT:8080}
+jwt:
+  secret: ${JWT_KEY:jsnajkdnlkwasjdikswjdiwjdijeowihrdiwehfijelakjopdjpoweifopajcswijeo}
+razorpay:
+  key: ${RZRPY_KEY:rzp_test_RaPsJq0rZSFWD1}
+  secret: ${RZRPY_SECRET:ZO0swacFGMgyE71JVvGuBO}
